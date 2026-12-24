@@ -1,0 +1,28 @@
+# CScalp .NET SDK
+> Официальный .NET 7 SDK на базе ядра CScalp (`ICore`) для разработки алгоритмических торговых роботов. Поддерживает 5 торговых площадок: Привод Бондаря, Prop-Broker, Binance, Bybit и OKX.
+
+## Основные сведения
+- Платформа: C# 11, .NET 7.0 (`net7.0-windows`, `x64`, `AllowUnsafeBlocks: true`)
+- Пакет ядра: `PbSdk.nupkg` (историческое имя пакета; подключается локально из `nupkg/` через `nuget.config`)
+- Пространства имён: `PbSdk` (фабрика, менеджер, опции), `ICore` (диспетчеры площадок, слоты, слои, стакан, ордера)
+- Поддерживаемые площадки (`TradingDispatcherType`): `PrivodBondar`, `PropBroker`, `Binance`, `Bybit`, `Okx`
+- Лицензия рантайма по умолчанию: `%APPDATA%\PbSdk\cs.license` (настраивается через `PbSdkManagerOptions.LicenseStorageDirectory`)
+
+## Точки входа для ИИ-агентов (читать в первую очередь)
+- [AGENTS.md](AGENTS.md): Строгие инварианты жизненного цикла, ловушки компиляции и рантайма (крипто-режим `ViewMarketOnly`, `_ID`, `EndpointStr`, `OnPositionUpdate`, одноразовый цикл процесса)
+- [docs/04_api_reference.md](docs/04_api_reference.md): Матрица 5 площадок и полный справочник публичных интерфейсов и торговых команд
+
+## Документация
+- [README.md](README.md): Обзор CScalp SDK и быстрый старт за 5 минут
+- [README.nuget.md](README.nuget.md): Подключение локального NuGet-пакета `PbSdk.nupkg`
+- [docs/01_getting_started.md](docs/01_getting_started.md): Установка, лицензия `cs.license`, `nuget.config` и первое подключение
+- [docs/02_lifecycle.md](docs/02_lifecycle.md): Жизненный цикл `IPbSdkManager`, настройка слотов проп- и крипто-площадок, создание `ILayer` и готовность к торговле
+- [docs/03_event_handling.md](docs/03_event_handling.md): Обработка финансовых данных, потокобезопасное чтение стакана, тиков, позиций и ордеров
+- [docs/05_troubleshooting.md](docs/05_troubleshooting.md): Диагностика ошибок авторизации, крипто-подключений, репликаций, стакана и заявок
+- [LICENSE](LICENSE): Лицензии (бинарные файлы SDK: использование без изменения кода; документация и примеры: MIT)
+- [PRIVACY.md](PRIVACY.md): Передача данных лицензирования и статистики
+
+## Эталонный пример кода (PbSdkConsole, площадка Prop-Broker / ПБ 2.0)
+- [PbSdkConsole/Program.cs](PbSdkConsole/Program.cs): Инициализация SDK, подключение слота Prop-Broker (учебный тренажёр ПБ 2.0), поиск тикера `TQBR.GAZP`, создание `ILayer` и торговый пример `RunLayerTradingSample_1`
+- [PbSdkConsole/DispatcherSlotEventsReceiver.cs](PbSdkConsole/DispatcherSlotEventsReceiver.cs): Реализация `IDispatcherSlotEventsReceiver` и сборка финансового состояния по `FinDataUpdateSchema`
+- [PbSdkConsole/LayerEventsReceiver.cs](PbSdkConsole/LayerEventsReceiver.cs): Реализация `ILayerEventsReceiver`, потокобезопасный стакан (`OnStockUpdate`), тики, позиции и ордера
